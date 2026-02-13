@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Love Timeline</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Nunito:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Nunito", sans-serif;
+        background: #12070c;
+        color: #f5e9ec;
+        line-height: 1.8;
+        overflow-x: hidden;
+      }
+
+      /* 🎬 INTRO */
+      .intro {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 2s ease, visibility 2s ease;
+      }
+
+      .intro.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .intro-text {
+        font-family: "Playfair Display", serif;
+        font-size: 40px;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        max-width: 800px;
+        position: relative;
+      }
+
+      /* Glow light behind text */
+      .intro-text::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 100, 150, 0.4),
+          transparent 70%
+        );
+        transform: translate(-50%, -50%);
+        z-index: -1;
+        filter: blur(40px);
+      }
+
+      /* HERO */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)),
+          url("./bg.jpg") center/cover;
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 42px;
+        margin-bottom: 20px;
+      }
+
+      /* TIMELINE */
+      .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 100px auto;
+        padding: 20px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        width: 2px;
+        height: 100%;
+        background: #b3124b;
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        width: 50%;
+        padding: 25px;
+        position: relative;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: 0.7s;
+      }
+
+      .timeline-item.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .timeline-item.left {
+        left: 0;
+        text-align: right;
+      }
+      .timeline-item.right {
+        left: 50%;
+      }
+
+      .timeline img {
+        width: 100%;
+        border-radius: 12px;
+        margin-top: 12px;
+      }
+
+      .vi {
+        font-weight: 400;
+      }
+      .en {
+        font-style: italic;
+        opacity: 0.8;
+        margin-top: 6px;
+      }
+
+      .final {
+        text-align: center;
+        padding: 100px 20px;
+        background: #1c0c13;
+      }
+
+      .music-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #b3124b;
+        padding: 10px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+
+      /* Sparkle */
+      .sparkle {
+        position: fixed;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        pointer-events: none;
+        animation: sparkle 1.5s linear forwards;
+      }
+      @keyframes sparkle {
+        0% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.5) translateY(-30px);
+        }
+      }
+
+      /* Falling */
+      .falling {
+        position: fixed;
+        top: -20px;
+        font-size: 18px;
+        animation: fall linear forwards;
+        pointer-events: none;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .timeline::before {
+          left: 8px;
+        }
+        .timeline-item {
+          width: 100%;
+          padding-left: 30px;
+          text-align: left !important;
+        }
+        .timeline-item.left,
+        .timeline-item.right {
+          left: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- INTRO -->
+    <div class="intro" id="intro">
+      <div class="intro-text" id="introText"></div>
+    </div>
+
+    <section class="hero">
+      <h1>Our Love Timeline</h1>
+      <p>
+        <span class="vi"
+          >Từ khoảnh khắc đầu tiên chúng ta gặp nhau, mọi thứ đã bắt đầu thay
+          đổi.</span
+        >
+        <br /><br />
+        <span class="en"
+          >From the very first moment we met, something quietly shifted in my
+          world.</span
+        >
+      </p>
+    </section>
+
+    <section class="timeline">
+      <div class="timeline-item left">
+        <h3>Khoảnh khắc đầu tiên</h3>
+        <p class="vi">
+          Hôm đó chỉ là một ngày bình thường. Nhưng em lại trở thành điều đặc
+          biệt nhất.
+        </p>
+        <p class="en">
+          It was just another ordinary day — until you became the most
+          extraordinary part of it.
+        </p>
+        <img src="./img1.jpg" />
+      </div>
+
+      <div class="timeline-item right">
+        <h3>Lần hẹn đầu tiên</h3>
+        <p class="vi">
+          Chúng ta còn ngại ngùng, nhưng ánh mắt đã nói nhiều hơn lời nói.
+        </p>
+        <p class="en">
+          We were shy, uncertain — yet our eyes spoke in a language only we
+          understood.
+        </p>
+        <img src="./img2.jpg" />
+      </div>
+
+      <div class="timeline-item left">
+        <h3>Những ngày cùng nhau trưởng thành</h3>
+        <p class="vi">
+          Không phải lúc nào cũng hoàn hảo, nhưng chúng ta luôn chọn ở lại.
+        </p>
+        <p class="en">
+          It was never perfect, but we chose to stay — and that made all the
+          difference.
+        </p>
+        <img src="./img3.jpg" />
+      </div>
+
+      <div class="timeline-item right">
+        <h3>Hiện tại</h3>
+        <p class="vi">
+          Hôm nay, anh vẫn chọn em. Và ngày mai, anh cũng sẽ như vậy.
+        </p>
+        <p class="en">
+          Today, I still choose you. And tomorrow, I will choose you again.
+        </p>
+        <img src="./img4.jpg" />
+      </div>
+    </section>
+
+    <section class="final">
+      <h2>Cho mọi ngày phía trước</h2>
+      <p class="vi">
+        Dù tương lai thế nào, anh chỉ mong được nắm tay em đi qua tất cả.
+      </p>
+      <p class="en">
+        Whatever the future holds, I only hope to walk through it — hand in hand
+        with you.
+      </p>
+      <div id="countdown"></div>
+    </section>
+    <div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+    <audio id="bgMusic" loop>
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const introMessage =
+        "Every Love Story Is Beautiful... But Ours Is My Favorite 💖";
+      const introText = document.getElementById("introText");
+      const intro = document.getElementById("intro");
+      const music = document.getElementById("bgMusic");
+
+      /* ✨ Typewriter Effect */
+      let i = 0;
+      function typeWriter() {
+        if (i < introMessage.length) {
+          introText.innerHTML += introMessage.charAt(i);
+          i++;
+          setTimeout(typeWriter, 60);
+        } else {
+          setTimeout(() => {
+            intro.classList.add("hidden");
+            fadeInMusic();
+          }, 1500);
+        }
+      }
+      typeWriter();
+
+      /* 🎶 Fade music */
+      let fadeInterval;
+      function fadeInMusic() {
+        music.volume = 0;
+        music.play();
+        fadeInterval = setInterval(() => {
+          if (music.volume < 0.95) {
+            music.volume += 0.05;
+          } else {
+            music.volume = 1;
+            clearInterval(fadeInterval);
+          }
+        }, 150);
+      }
+      function toggleMusic() {
+        music.paused ? fadeInMusic() : music.pause();
+      }
+
+      /* Timeline scroll */
+      const items = document.querySelectorAll(".timeline-item");
+      window.addEventListener("scroll", () => {
+        items.forEach((item) => {
+          if (item.getBoundingClientRect().top < window.innerHeight * 0.85) {
+            item.classList.add("show");
+            createHearts(2);
+          }
+        });
+      });
+
+      /* Countdown */
+      function updateCountdown() {
+        const target = new Date("Feb 14, 2026 00:00:00").getTime();
+        const now = new Date().getTime();
+        const diff = target - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("countdown").innerHTML =
+          "Countdown to our next Valentine: " + days + " days 💘";
+      }
+      setInterval(updateCountdown, 1000);
+
+      /* Petals */
+      function createPetal() {
+        const petal = document.createElement("div");
+        petal.classList.add("falling");
+        petal.innerHTML = Math.random() > 0.5 ? "🌸" : "💮";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = 5 + Math.random() * 5 + "s";
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 10000);
+      }
+      setInterval(createPetal, 800);
+
+      /* Hearts */
+      function createHearts(num) {
+        for (let j = 0; j < num; j++) {
+          const heart = document.createElement("div");
+          heart.classList.add("falling");
+          heart.innerHTML = "💖";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 6000);
+        }
+      }
+
+      /* Sparkle */
+      document.addEventListener("mousemove", (e) => {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+        sparkle.style.left = e.pageX + "px";
+        sparkle.style.top = e.pageY + "px";
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1500);
+      });
+    </script>
+  </body>
+</html>
